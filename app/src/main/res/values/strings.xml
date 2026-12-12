@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">proyecto_moviles</string>
+    <string name="title_activity_login">Login</string>
 </resources>
