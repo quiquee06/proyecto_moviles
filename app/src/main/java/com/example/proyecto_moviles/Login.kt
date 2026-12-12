@@ -10,6 +10,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -21,6 +26,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.proyecto_moviles.ui.theme.Proyecto_movilesTheme
@@ -37,13 +44,14 @@ class LoginClass : ComponentActivity() {
 
 @Composable
 fun Login() {
+    var username by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var password by remember { mutableStateOf("") }
 
     Scaffold(
         modifier = Modifier.fillMaxSize()
     ) { innerPadding ->
-        Column (
+        Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
@@ -61,9 +69,9 @@ fun Login() {
             )
 
             TextField(
-                value = "",
-                onValueChange = { },
-                placeholder = { Text("Usuario")}
+                value = username,
+                onValueChange = { username = it },
+                placeholder = { Text("Usuario") }
             )
 
             Text(
@@ -72,8 +80,15 @@ fun Login() {
 
             TextField(
                 value = password,
-                onValueChange = { },
-                placeholder = { Text("Contraseña")}
+                onValueChange = { newPassword -> password = newPassword},
+                placeholder = { Text("Contraseña") },
+                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                trailingIcon = {
+                    val image = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff
+                    IconButton(onClick = { passwordVisible = !passwordVisible} ) {
+                        Icon(imageVector = image, contentDescription = null)
+                    }
+                }
             )
         }
     }
